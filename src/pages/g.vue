@@ -74,9 +74,13 @@ const getDistrictDisplay = (districtName: string) => {
   return districtName.replace('區', '')
 }
 
+const isChild = (identity?: string) => {
+  return identity === '7歲~12歲' || identity === '6歲(含)以下' || identity === '12歲以下'
+}
+
 const getParticipantLabel = (participant: GanhuParticipant) => {
   const name = participant.name ? participant.name.trim() : ''
-  if (participant.identity === '12歲以下') {
+  if (isChild(participant.identity)) {
     return `${name} (兒)`
   }
   if (participant.identity?.includes('男介') || participant.identity?.includes('女介') || participant.identity?.includes('福音朋友') || participant.identity?.includes('福新朋友')) {
@@ -178,7 +182,9 @@ const getStatistics = computed(() => {
   )
 
   const totalParticipants = validParticipants.length
-  const children = validParticipants.filter(p => p.identity === '12歲以下').length
+  const children7to12 = validParticipants.filter(p => p.identity === '7歲~12歲').length
+  const childrenUnder6 = validParticipants.filter(p => p.identity === '6歲(含)以下').length
+  const children = validParticipants.filter(p => isChild(p.identity)).length
   const adults = totalParticipants - children
 
   // 統計福音朋友、男介、女介 - 取得名字列表
@@ -196,6 +202,8 @@ const getStatistics = computed(() => {
     total: totalParticipants,
     adults,
     children,
+    children7to12,
+    childrenUnder6,
     fuxinFriendsList,
     maleIntroList,
     femaleIntroList
@@ -220,7 +228,7 @@ const getDistrictStatistics = computed(() => {
   const districts = ['一區', '二區', '三區', '四區']
   return districts.map(district => {
     const districtParticipants = validParticipants.filter(p => p.districtName === district)
-    const children = districtParticipants.filter(p => p.identity === '12歲以下').length
+    const children = districtParticipants.filter(p => isChild(p.identity)).length
     return {
       name: district,
       count: districtParticipants.length,
@@ -377,7 +385,7 @@ onMounted(() => {
                   參加: {{ getStatistics.adults }} 位
                 </n-text>
                 <n-text>
-                  兒童 (12歲以下)：{{ getStatistics.children }} 位
+                  兒童：{{ getStatistics.children }} 位 (7~12歲：{{ getStatistics.children7to12 }} 位、6歲(含)以下：{{ getStatistics.childrenUnder6 }} 位)
                 </n-text>
                 <n-text style="font-size: 16px; font-weight: 500;">
                   總計: {{ getStatistics.total }} 位

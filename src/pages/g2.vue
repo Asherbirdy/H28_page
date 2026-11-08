@@ -180,8 +180,12 @@ const groupByDistrict = (list: GanhuParticipant[]) => {
 	return groups
 }
 
+const isChild = (identity?: string) => {
+	return identity === '7歲~12歲' || identity === '6歲(含)以下' || identity === '12歲以下'
+}
+
 const getParticipantCounts = (participants: GanhuParticipant[]) => {
-	const childCount = participants.filter(p => p.identity === '12歲以下').length
+	const childCount = participants.filter(p => isChild(p.identity)).length
 	const adultCount = participants.length - childCount
 	return {
 		adultCount,
@@ -451,7 +455,7 @@ const openMyInfo = () => {
                     v-if="getParticipantCounts(group.participants).childCount > 0"
                     class="child-detail"
                   >
-                    兒童(12歲以下):{{ getParticipantCounts(group.participants).childCount }}
+                    兒童:{{ getParticipantCounts(group.participants).childCount }}
                   </div> -->
                 </div>
               </template>
@@ -462,7 +466,7 @@ const openMyInfo = () => {
                 >
                   <span
                     :class="{
-                      'highlight-child': participant.identity === '12歲以下',
+                      'highlight-child': isChild(participant.identity),
                       'highlight-friend': participant.identity === '男介朋友' || participant.identity === '女介朋友'
                     }"
                   >{{ participant.name }}{{ participant.identity === '男介朋友' || participant.identity === '女介朋友' ? '(福)' : '' }}</span>
