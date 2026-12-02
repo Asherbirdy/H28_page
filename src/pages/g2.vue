@@ -4,7 +4,6 @@ import {
   NBackTop,
   NConfigProvider,
   NEmpty,
-  NFloatButton,
   NModal,
   NSelect,
   NSpin,
@@ -722,12 +721,6 @@ const openMyInfo = () => {
       <n-back-top :right="24" :bottom="28" />
 
       <!-- 右下角浮動按鈕：查詢個人車次/桌次 -->
-      <n-float-button :right="22" :bottom="92" type="primary" :width="68" :height="68" shape="circle"
-        class="warm-float-btn" @click="openMyInfo">
-        <span class="float-btn-text">
-          查我的<br>位置在哪
-        </span>
-      </n-float-button>
 
       <!-- 個人資訊視窗 -->
       <n-modal v-model:show="showMyInfo" preset="card"
